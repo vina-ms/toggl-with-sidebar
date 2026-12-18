@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vina Sectiana's submission for Toggl</title>
+<meta name="claude:search" content="The start page of Vina Sectiana's submission for Toggl: a write-up, plus a working prototype of plan reminders for Toggl Track on desktop and mobile, and the emails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--plum);color:#f4e8f6;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:64px 24px 72px}
+.k{margin:0;font-size:14px;font-weight:600;color:var(--lime)}
+h1{margin:10px 0 0;font-size:clamp(38px,6vw,60px);line-height:1.02;font-weight:800;color:#fff;letter-spacing:-.025em}
+.lead{margin:16px 0 0;font-size:19px;line-height:1.5;color:#ecdcef;max-width:56ch}
+
+/* the write-up: first and loudest */
+.wu{position:relative;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:32px;margin-top:20px;padding:32px 0 32px 36px;border-radius:28px;background:var(--lime);color:var(--ink);text-decoration:none;overflow:hidden;box-shadow:0 0 0 6px rgba(229,244,123,.18),0 30px 60px -30px rgba(0,0,0,.6);transition:transform .2s}
+.wu:hover{transform:translateY(-3px)}
+.wu .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--plum);color:var(--lime);font-size:13px;font-weight:700;letter-spacing:.02em}
+.wu .tag i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.wu h2{margin:16px 0 0;font-size:clamp(30px,4vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.wu p{margin:12px 0 0;font-size:17px;line-height:1.5;color:#3b3f12;max-width:34ch}
+.wu .cta{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:14px 22px;border-radius:14px;background:var(--plum);color:#fff;font-size:17px;font-weight:700}
+.wu .shot{justify-self:end;width:100%;transform:rotate(-2deg) translateX(24px);border-radius:16px 0 0 16px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -20px rgba(43,20,48,.55)}
+.wu .shot .bar{display:flex;gap:6px;padding:10px 14px;background:#f1ecf2}
+.wu .shot .bar span{width:10px;height:10px;border-radius:50%;background:#d9cfdb}
+.wu .shot img{display:block;width:100%;height:auto}
+
+/* the app */
+.go{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin-top:40px}
+.card{display:flex;flex-direction:column;border-radius:28px;background:var(--cream);color:var(--ink);text-decoration:none;overflow:hidden;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card .art{flex:1;display:grid;place-items:center;padding:36px 28px 8px;background:linear-gradient(180deg,#efe7f1,#f8f6f2)}
+.card .txt{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:20px 26px 24px}
+.card b{display:block;font-size:26px;font-weight:800}
+.card span{display:block;margin-top:2px;font-size:15px;color:var(--muted)}
+.card em{flex:none;font-style:normal;font-size:15px;font-weight:700;color:var(--plum2);white-space:nowrap}
+
+/* laptop */
+.laptop{width:100%;max-width:560px}
+.laptop .lid{padding:12px 12px 14px;border-radius:18px 18px 4px 4px;background:#1c1320;box-shadow:inset 0 0 0 1px #3a2d3e}
+.laptop .lid img{display:block;width:100%;height:auto;border-radius:6px}
+.laptop .base{position:relative;height:14px;margin:0 -7%;border-radius:2px 2px 14px 14px;background:linear-gradient(#d9d2db,#b9b0bc)}
+.laptop .base:after{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#a69ca9}
+
+/* phone */
+.phonepic{width:100%;max-width:200px;filter:drop-shadow(0 24px 30px rgba(43,20,48,.3))}
+.phonepic img{display:block;width:100%;height:auto;border-radius:30px}
+
+.em{display:flex;align-items:center;gap:12px;margin-top:20px;padding:18px 24px;border-radius:18px;background:rgba(255,255,255,.08);text-decoration:none;color:#fff}
+.em:hover{background:rgba(255,255,255,.13)}
+.em b{font-weight:600}
+.em span{color:#d9c3dd;font-size:15px}
+.em i{margin-left:auto;font-style:normal;color:var(--lime);font-weight:700;white-space:nowrap}
+
+@media (max-width:860px){
+  .wu{grid-template-columns:1fr;padding:28px 0 0 24px;gap:24px}
+  .wu .shot{transform:rotate(-2deg) translate(16px,10px)}
+  .go{grid-template-columns:1fr}
+}
+@media (max-width:560px){.card .txt{flex-direction:column;align-items:flex-start}.em{flex-wrap:wrap}.em i{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.wu,.card{transition:none}.wu .tag i{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="k">Vina Sectiana's submission for Toggl</p>
+  <h1>Hi, this is my submission.</h1>
+  <p class="lead">A working prototype of plan reminders for Toggl Track, on desktop and mobile. Below it, the write-up explains the problem and the thinking behind it.</p>
+
+  <div class="go">
+    <a class="card" href="desktop.html#overlap">
+      <div class="art"><div class="laptop"><div class="lid"><img src="img/desktop.jpg" alt="The desktop app: a week calendar with a running timer and a Still on Client work? prompt" width="1440" height="900"></div><div class="base"></div></div></div>
+      <div class="txt"><div><b>Desktop</b><span>The web app, with the week calendar</span></div><em>Open desktop →</em></div>
+    </a>
+    <a class="card" href="mobile.html#overlap">
+      <div class="art"><div class="phonepic"><img src="img/mobile.jpg" alt="The mobile app: the Timer screen with a planned Client work suggestion above the timer" width="390" height="844"></div></div>
+      <div class="txt"><div><b>Mobile</b><span>The phone app, with lock-screen nudges</span></div><em>Open mobile →</em></div>
+    </a>
+  </div>
+
+  <a class="wu" href="../">
+    <div>
+      <span class="tag"><i aria-hidden="true"></i>Don't skip this</span>
+      <h2>Read the write-up</h2>
+      <p>The problem, the evidence, the solution, and what I'd track to know it works.</p>
+      <span class="cta">Read the write-up →</span>
+    </div>
+    <div class="shot" aria-hidden="true"><div class="bar"><span></span><span></span><span></span></div><img src="img/writeup.jpg" alt="" width="1440" height="900"></div>
+  </a>
+
+  <a class="em" href="email.html#stop"><b>Emails</b><span>For when Toggl isn't open</span><i>See them →</i></a>
+</main>
+</body>
+</html>
